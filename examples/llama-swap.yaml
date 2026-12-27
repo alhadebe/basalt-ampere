@@ -1,0 +1,69 @@
+# Merge into your existing llama-swap config; keep your current data_dir,
+# model_dir and backend_api_key macros. Example assumes host-accessible Docker
+# ports, one GPU and a 32K starting context. Set ${data_dir}/basalt writable by 1000.
+macros:
+  basalt_image: ghcr.io/alhadebe/basalt-ampere:latest
+  basalt_server: >-
+    docker run --rm --name ${MODEL_ID}
+    --gpus all
+    -p 127.0.0.1:${PORT}:8080
+    -v ${data_dir}/basalt:/data
+    -v ${model_dir}:/models:ro
+
+models:
+  "Muse-Glimmer-1.5-Basalt":
+    useModelName: "muse-glimmer-1.5"
+    capabilities:
+      in: [text, image, video]
+      out: [text]
+      tools: true
+      context: 32768
+      reasoning: true
+    cmd: |
+      ${basalt_server}
+      ${basalt_image}
+      serve /models/Muse-Glimmer-1.5-30B-NVFP4.basalt
+      --alias muse-glimmer-1.5
+      --host 0.0.0.0
+      --port 8080
+      --api-key ${backend_api_key}
+      --gpu 0
+      --max-context 32768
+      --max-running 1
+      --kv int8
+      --spec 16
+      --vision dynamic
+    proxy: http://127.0.0.1:${PORT}
+    checkEndpoint: /health
+    ttl: 6000
+    cmdStop: docker stop ${MODEL_ID}
+    unloadTimeout: 150
+
+  "Qwen4-35B-A3B-Basalt":
+    useModelName: "qwen4-35b-a3b"
+    capabilities:
+      in: [text, image, video]
+      out: [text]
+      tools: true
+      context: 32768
+      reasoning: true
+    cmd: |
+      ${basalt_server}
+      ${basalt_image}
+      serve /models/Qwen4-35B-A3B-NVFP4.basalt
+      --alias qwen4-35b-a3b
+      --host 0.0.0.0
+      --port 8080
+      --api-key ${backend_api_key}
+      --gpu 0
+      --max-context 32768
+      --max-running 1
+      --kv int8
+      --drafter dflash2
+      --spec 8
+      --vision dynamic
+    proxy: http://127.0.0.1:${PORT}
+    checkEndpoint: /health
+    ttl: 6000
+    cmdStop: docker stop ${MODEL_ID}
+    unloadTimeout: 150
