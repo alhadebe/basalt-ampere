@@ -67,3 +67,59 @@ models:
     ttl: 6000
     cmdStop: docker stop ${MODEL_ID}
     unloadTimeout: 150
+
+  "Qwen3.8-Flash-Next-Basalt":
+    useModelName: "qwen3.8-flash-next"
+    capabilities:
+      in: [text, image, video]
+      out: [text]
+      tools: true
+      context: 32768
+      reasoning: true
+    cmd: |
+      ${basalt_server}
+      ${basalt_image}
+      serve /models/Qwen3.8-FN-NVFP4-DQ6_K.basalt
+      --alias qwen3.8-flash-next
+      --host 0.0.0.0
+      --port 8080
+      --api-key ${backend_api_key}
+      --gpu 0
+      --max-context 32768
+      --max-running 1
+      --kv int8
+      --spec 8
+      --vision dynamic
+    proxy: http://127.0.0.1:${PORT}
+    checkEndpoint: /health
+    ttl: 6000
+    cmdStop: docker stop ${MODEL_ID}
+    unloadTimeout: 150
+
+  "NemoChonk-Nano-95B-A7B-Preview-Basalt":
+    useModelName: "mistral-5-nano"
+    capabilities:
+      in: [text, image]
+      out: [text]
+      tools: true
+      context: 32768
+      reasoning: true
+    cmd: |
+      ${basalt_server}
+      ${basalt_image}
+      serve /models/Mistral-5-Nano-Preview-MXFP4.basalt
+      --alias mistral-5-nano
+      --host 0.0.0.0
+      --port 8080
+      --api-key ${backend_api_key}
+      --gpu 0
+      --max-context 32768
+      --max-running 1
+      --kv int8
+      --spec 4
+      --vision dynamic
+    proxy: http://127.0.0.1:${PORT}
+    checkEndpoint: /health
+    ttl: 6000
+    cmdStop: docker stop ${MODEL_ID}
+    unloadTimeout: 150
