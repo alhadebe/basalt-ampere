@@ -68,10 +68,10 @@ models:
     cmdStop: docker stop ${MODEL_ID}
     unloadTimeout: 150
 
-  "Qwen3.8-Flash-Next-Basalt":
-    useModelName: "qwen3.8-flash-next"
+  "Inkling-2-Mini-Basalt":
+    useModelName: "inkling-2-mini"
     capabilities:
-      in: [text, image, video]
+      in: [text, image]
       out: [text]
       tools: true
       context: 32768
@@ -79,15 +79,15 @@ models:
     cmd: |
       ${basalt_server}
       ${basalt_image}
-      serve /models/Qwen3.8-FN-NVFP4-DQ6_K.basalt
-      --alias qwen3.8-flash-next
+      serve /models/Inkling-2-Mini-NVFP4-MX8.basalt
+      --alias inkling-2-mini
       --host 0.0.0.0
       --port 8080
       --api-key ${backend_api_key}
       --gpu 0
       --max-context 32768
       --max-running 1
-      --kv int8
+      --kv fp8
       --spec 8
       --vision dynamic
     proxy: http://127.0.0.1:${PORT}

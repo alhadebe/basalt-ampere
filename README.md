@@ -52,7 +52,6 @@ Download a Basalt pack, rather than an ordinary GGUF, from the upstream model re
 
 - [Muse Glimmer 1.5](https://huggingface.co/jesdga/Muse-Glimmer-1.5-Basalt)
 - [Qwen4-35B-A3B](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt)
-- [Qwen3.8-Flash-Next](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt)
 - [Mistral 5 Nano (NemoChonk)](https://huggingface.co/jesdga/Mistral-5-Nano-Basalt)
 - [Inkling 2 Mini](https://huggingface.co/jesdga/Inkling-2-Mini-Basalt)
 
@@ -83,12 +82,12 @@ Use the OpenAI-compatible endpoint at `http://127.0.0.1:8080/v1`. Check `/health
 
 ### llama-swap
 
-See [examples/llama-swap.yaml](examples/llama-swap.yaml) for reusable macros and model blocks for Muse Glimmer 1.5, Qwen4-35B-A3B, Qwen3.8-Flash-Next and Mistral 5 Nano (NemoChonk). Merge them into your existing config rather than replacing it. The example uses 32K context and a single slot as conservative RTX 3090 starting settings; increase both the engine context and the advertised capability only after measuring memory use. Pull the image periodically (a local `:latest` tag does not update itself).
+See [examples/llama-swap.yaml](examples/llama-swap.yaml) for reusable macros and model blocks for Muse Glimmer 1.5, Qwen4-35B-A3B, Inkling 2 Mini and Mistral 5 Nano (NemoChonk). Merge them into your existing config rather than replacing it. The example uses 32K context and a single slot as conservative RTX 3090 starting settings; increase both the engine context and the advertised capability only after measuring memory use. Pull the image periodically (a local `:latest` tag does not update itself).
 
-The larger Qwen3.8 Flash-Next and NemoChonk packs rely on CPU expert offloading; allow sufficient free system RAM and monitor memory usage. Their examples use the bundled MTP drafters (`--spec 8` and `--spec 4`, respectively). Download the exact packs referenced in those examples:
+Inkling 2 Mini uses the bundled DSpark drafter (`--spec 8`) and FP8 KV cache. The larger NemoChonk pack relies on CPU expert offloading; allow sufficient free system RAM and monitor memory usage. It uses the bundled MTP drafter (`--spec 4`). Download the exact packs referenced in those examples:
 
 ```bash
-hf download jesdga/Qwen3.8-Flash-Next-Basalt Qwen3.8-FN-NVFP4-DQ6_K.basalt --local-dir "$HOME/dockerdata/models"
+hf download jesdga/Inkling-2-Mini-Basalt Inkling-2-Mini-NVFP4-MX8.basalt --local-dir "$HOME/dockerdata/models"
 hf download jesdga/Mistral-5-Nano-Basalt Mistral-5-Nano-Preview-MXFP4.basalt --local-dir "$HOME/dockerdata/models"
 ```
 
